@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clay × Retool — Built for Sarah Mitchell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Figtree:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       TOKENS
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0B0A10;
+      --bg-2:      #110E1A;
+      --bg-card:   #16131F;
+      --bg-card-h: #1D192B;
+      --clay:      #FF5C35;
+      --clay-dim:  rgba(255,92,53,0.11);
+      --gold:      #E8B84B;
+      --gold-dim:  rgba(232,184,75,0.11);
+      --text:      #EDE9E3;
+      --text-2:    #7E7990;
+      --text-3:    #3D3A47;
+      --green:     #3CC97A;
+      --border:    rgba(255,255,255,0.07);
+      --border-2:  rgba(255,255,255,0.12);
+
+      --display: 'Cormorant Garamond', Georgia, serif;
+      --body:    'Figtree', system-ui, sans-serif;
+      --mono:    'JetBrains Mono', 'Courier New', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* grain overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.022;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       LAYOUT
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+    .section    { padding: 96px 0; position: relative; }
+    .section-sm { padding: 72px 0; position: relative; }
+    .divider    { height: 1px; background: var(--border); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: start;
+    }
+    .two-col-35 {
+      display: grid;
+      grid-template-columns: 3fr 5fr;
+      gap: 72px;
+      align-items: start;
+    }
+    @media (max-width: 768px) {
+      .two-col, .two-col-35 { grid-template-columns: 1fr; gap: 40px; }
+    }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       TYPE
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    .label {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--clay);
+    }
+    .sec-num {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--text-3);
+    }
+
+    h2 {
+      font-family: var(--display);
+      font-size: clamp(32px, 4.5vw, 54px);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    h2 em { font-style: italic; color: var(--clay); }
+
+    .body-lg { font-size: 17px; line-height: 1.75; color: var(--text-2); }
+    .body-lg strong { color: var(--text); font-weight: 500; }
+
+    /* section header bar */
+    .sec-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 56px;
+    }
+    .sec-header-labels { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+    .sec-header-line   { flex: 1; height: 1px; background: var(--border); }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       BUTTONS
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--body); font-weight: 600;
+      border-radius: 6px; text-decoration: none; cursor: pointer;
+      transition: opacity 0.15s, transform 0.15s; border: none;
+    }
+    .btn-primary {
+      font-size: 14px; padding: 12px 24px;
+      color: #fff; background: var(--clay);
+      box-shadow: 0 6px 24px rgba(255,92,53,0.22);
+    }
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+    .btn-primary-lg { font-size: 15px; padding: 14px 32px; }
+
+    .btn-ghost {
+      font-size: 14px; padding: 12px 24px;
+      color: var(--text-2); background: transparent;
+      border: 1px solid var(--border-2);
+      transition: color 0.15s, border-color 0.15s, transform 0.15s;
+    }
+    .btn-ghost:hover { color: var(--text); border-color: rgba(255,255,255,0.22); transform: translateY(-1px); }
+    .btn-ghost-lg { font-size: 15px; padding: 14px 32px; }
+
+    .btn-nav {
+      font-family: var(--body); font-size: 13px; font-weight: 600;
+      color: #fff; background: var(--clay); border: none;
+      border-radius: 5px; padding: 8px 18px; text-decoration: none;
+      cursor: pointer; transition: opacity 0.15s;
+    }
+    .btn-nav:hover { opacity: 0.85; }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       PILLS
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    .pill {
+      display: inline-flex; align-items: center;
+      font-family: var(--mono); font-size: 10px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 4px; white-space: nowrap;
+    }
+    .pill-o { background: var(--clay-dim); color: var(--clay); border: 1px solid rgba(255,92,53,0.2); }
+    .pill-g { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(232,184,75,0.2); }
+    .pill-e { background: rgba(60,201,122,0.1); color: var(--green); border: 1px solid rgba(60,201,122,0.2); }
+    .pill-n { background: rgba(255,255,255,0.04); color: var(--text-2); border: 1px solid var(--border); }
+    .pills-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       NAV
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(11,10,16,0.92);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent 0%, var(--clay) 35%, var(--clay) 65%, transparent 100%);
+      opacity: 0.6;
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between; height: 56px;
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 12px; text-decoration: none;
+    }
+    .nav-logo-wrap { height: 22px; display: flex; align-items: center; }
+    .nav-logo-wrap img { height: 20px; width: auto; display: block; }
+    .nav-x { font-family: var(--mono); font-size: 12px; color: var(--text-3); }
+    .nav-label {
+      font-family: var(--mono); font-size: 10px; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-3);
+    }
+    @media (max-width: 640px) { .nav-label { display: none; } }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .nav-link {
+      font-size: 13px; font-weight: 500; color: var(--text-2);
+      text-decoration: none; padding: 6px 12px; border-radius: 4px;
+      transition: color 0.15s;
+    }
+    .nav-link:hover { color: var(--text); }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       HERO
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    .hero {
+      position: relative; overflow: hidden;
+      padding: 120px 0 100px;
+    }
+    /* ambient glow */
+    .hero::before {
+      content: '';
+      position: absolute; top: -100px; left: -200px;
+      width: 800px; height: 800px;
+      background: radial-gradient(ellipse, rgba(255,92,53,0.06) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    /* dot grid */
+    .hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.045) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+      -webkit-mask-image: radial-gradient(ellipse at 70% 50%, black 0%, transparent 55%);
+      mask-image: radial-gradient(ellipse at 70% 50%, black 0%, transparent 55%);
+    }
+    .hero-bg-num {
+      position: absolute; right: -20px; top: 50%; transform: translateY(-52%);
+      font-family: var(--display); font-size: clamp(220px, 26vw, 380px);
+      font-weight: 300; color: transparent;
+      -webkit-text-stroke: 1px rgba(255,92,53,0.06);
+      line-height: 1; pointer-events: none; user-select: none;
+      letter-spacing: -0.05em; z-index: 0;
+    }
+    .hero .container { position: relative; z-index: 1; }
+    .hero-kicker {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--text-2); margin-bottom: 36px;
+    }
+    .kicker-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--clay);
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.4; transform: scale(0.75); }
+    }
+    .hero-headline {
+      font-family: var(--display);
+      font-size: clamp(48px, 7vw, 92px);
+      font-weight: 300; line-height: 1.0; letter-spacing: -0.02em;
+      color: var(--text); margin-bottom: 52px; max-width: 740px;
+    }
+    .hero-headline em { font-style: italic; color: var(--clay); }
+    .hero-body {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end;
+    }
+    @media (max-width: 768px) { .hero-body { grid-template-columns: 1fr; gap: 32px; } }
+    .hero-sub {
+      font-size: 18px; line-height: 1.7; color: var(--text-2); max-width: 460px;
+    }
+    .hero-sub strong { color: var(--text); font-weight: 500; }
+    .hero-right { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+    .hero-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .hero-trust { display: flex; align-items: center; gap: 12px; }
+    .trust-avatars { display: flex; }
+    .trust-av {
+      width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--bg);
+      margin-left: -8px; display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 700; color: #fff;
+    }
+    .trust-av:first-child { margin-left: 0; background: linear-gradient(135deg,#f093fb,#f5576c); }
+    .trust-av:nth-child(2) { background: linear-gradient(135deg,#4facfe,#00f2fe); }
+    .trust-av:nth-child(3) { background: linear-gradient(135deg,#43e97b,#38f9d7); }
+    .trust-av:nth-child(4) { background: linear-gradient(135deg,#fa709a,#fee140); }
+    .trust-text {
+      font-family: var(--mono); font-size: 10px; color: var(--text-3); letter-spacing: 0.05em;
+    }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       TICKER
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    .ticker-wrap {
+      overflow: hidden;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      background: rgba(255,92,53,0.02); padding: 11px 0;
+    }
+    .ticker {
+      display: flex; width: max-content;
+      animation: tick 30s linear infinite;
+    }
+    .ticker-item {
+      display: flex; align-items: center; gap: 16px; padding: 0 20px;
+      font-family: var(--mono); font-size: 10px; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--text-3); white-space: nowrap;
+    }
+    .tdot { width: 3px; height: 3px; border-radius: 50%; background: var(--clay); opacity: 0.5; }
+    @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       INTEL STATS GRID
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    .intel-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; margin: 48px 0 24px;
+    }
+    @media (max-width: 640px) { .intel-grid { grid-template-columns: repeat(2, 1fr); } }
+    .intel-stat {
+      background: var(--bg-card); padding: 30px 26px; position: relative;
+      transition: background 0.2s;
+    }
+    .intel-stat:hover { background: var(--bg-card-h); }
+    .intel-stat::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--clay), transparent);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .intel-stat:hover::before { opacity: 1; }
+    .intel-val {
+      font-family: var(--mono); font-size: clamp(26px, 3vw, 38px); font-weight: 600;
+      color: var(--text); line-height: 1; margin-bottom: 10px; letter-spacing: -0.04em;
+    }
+    .intel-val .a { color: var(--clay); }
+    .intel-lbl { font-size: 12px; color: var(--text-2); line-height: 1.5; }
+    .intel-source {
+      font-family: var(--mono); font-size: 10px; color: var(--text-3);
+      letter-spacing: 0.08em; padding-top: 14px; border-top: 1px solid var(--border);
+      margin-top: 4px;
+    }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       NOTE CALLOUTS
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    .note {
+      border-left: 2px solid var(--clay);
+      padding: 14px 18px; margin: 16px 0;
+      background: rgba(255,92,53,0.04);
+      border-radius: 0 6px 6px 0;
+      font-size: 14px; color: var(--text-2); line-height: 1.65;
+    }
+    .note strong { color: var(--text); font-weight: 500; }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       PAIN LIST
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    .pain-list { list-style: none; display: flex; flex-direction: column; gap: 0; }
+    .pain-item {
+      display: flex; gap: 20px; align-items: flex-start;
+      padding: 20px 0; border-bottom: 1px solid var(--border);
+    }
+    .pain-item:last-child { border-bottom: none; }
+    .pain-n {
+      font-family: var(--mono); font-size: 11px; font-weight: 600;
+      color: var(--text-3); letter-spacing: 0.06em; padding-top: 2px; min-width: 32px;
+    }
+    .pain-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 5px; letter-spacing: -0.01em; }
+    .pain-body { font-size: 14px; color: var(--text-2); line-height: 1.65; }
+    .pain-body strong { color: var(--text); font-weight: 500; }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       PITCH BLOCK
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    .pitch {
+      background: var(--bg-card); border: 1px solid var(--border-2);
+      border-radius: 16px; padding: 64px; position: relative; overflow: hidden;
+    }
+    .pitch::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 25% 0%, rgba(255,92,53,0.07) 0%, transparent 55%);
+      pointer-events: none;
+    }
+    .pitch-rule { width: 36px; height: 2px; background: var(--clay); margin-bottom: 28px; border-radius: 2px; }
+    .pitch-title {
+      font-family: var(--display); font-size: clamp(24px, 3vw, 38px);
+      font-weight: 400; line-height: 1.2; letter-spacing: -0.01em;
+      color: var(--text); margin-bottom: 32px;
+    }
+    .pitch-title em { font-style: italic; color: var(--clay); }
+    .pitch-body p { font-size: 16px; color: var(--text-2); line-height: 1.8; }
+    .pitch-body p + p { margin-top: 18px; }
+    .pitch-body strong { color: var(--text); font-weight: 500; }
+    .pitch-body em { font-style: italic; }
+    @media (max-width: 640px) { .pitch { padding: 36px 28px; } }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       METRICS
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    .metrics-band {
+      padding: 80px 0; position: relative;
+    }
+    .metrics-band::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent, rgba(255,92,53,0.03) 50%, transparent);
+      pointer-events: none;
+    }
+    .metrics-grid {
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 40px;
+    }
+    @media (max-width: 768px) { .metrics-grid { grid-template-columns: repeat(2,1fr); } }
+    .metric { text-align: center; }
+    .metric-val {
+      font-family: var(--mono); font-size: clamp(38px, 5vw, 60px);
+      font-weight: 600; color: var(--clay); letter-spacing: -0.04em;
+      line-height: 1; margin-bottom: 12px;
+    }
+    .metric-lbl { font-size: 13px; color: var(--text-2); line-height: 1.5; }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       USE CASES
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    .uc-row {
+      display: grid; grid-template-columns: 190px 1fr;
+      gap: 48px; padding: 36px 0;
+      border-bottom: 1px solid var(--border); align-items: start;
+    }
+    .uc-row:last-child { border-bottom: none; }
+    @media (max-width: 600px) { .uc-row { grid-template-columns: 1fr; gap: 14px; } }
+    .uc-tag {
+      font-family: var(--mono); font-size: 10px; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); margin-bottom: 8px;
+    }
+    .uc-result {
+      font-family: var(--mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.06em; color: var(--clay); margin-top: 12px;
+    }
+    .uc-title {
+      font-size: 17px; font-weight: 600; color: var(--text);
+      margin-bottom: 10px; letter-spacing: -0.01em; line-height: 1.3;
+    }
+    .uc-body { font-size: 14px; color: var(--text-2); line-height: 1.7; }
+    .uc-body strong { color: var(--text); font-weight: 500; }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       STEPS
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    .step {
+      display: grid; grid-template-columns: 60px 1fr;
+      gap: 24px; align-items: start;
+      padding: 22px 0; border-bottom: 1px solid var(--border);
+    }
+    .step:last-child { border-bottom: none; }
+    .step-n {
+      font-family: var(--mono); font-size: 44px; font-weight: 600;
+      line-height: 1; color: var(--text-3); letter-spacing: -0.05em;
+      padding-top: 4px; transition: color 0.25s;
+    }
+    .step:hover .step-n { color: var(--clay); }
+    .step-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; letter-spacing: -0.01em; padding-top: 6px; }
+    .step-body  { font-size: 14px; color: var(--text-2); line-height: 1.65; }
+    .step-body strong { color: var(--clay); font-weight: 500; }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       QUOTE
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    .quote-section {
+      padding: 88px 0; background: var(--bg-2);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .quote-inner { position: relative; max-width: 780px; }
+    .quote-deco {
+      font-family: var(--display); font-size: 220px; line-height: 0.6;
+      color: rgba(255,92,53,0.07); position: absolute; top: -16px; left: -12px;
+      pointer-events: none; user-select: none;
+    }
+    .quote-text {
+      font-family: var(--display); font-size: clamp(20px,2.4vw,28px);
+      font-style: italic; font-weight: 400; color: var(--text); line-height: 1.55;
+      padding-left: 32px; margin-bottom: 28px; position: relative; z-index: 1;
+    }
+    .quote-attr { display: flex; align-items: center; gap: 14px; padding-left: 32px; }
+    .quote-av {
+      width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg,#4facfe,#00f2fe);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700; color: #fff;
+    }
+    .qa-name { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+    .qa-role { font-size: 12px; color: var(--text-2); }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       COMPARISON
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    .compare-wrap {
+      margin-top: 48px; border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden; overflow-x: auto;
+    }
+    .compare-table {
+      width: 100%; border-collapse: collapse; min-width: 560px;
+    }
+    .compare-table th {
+      padding: 14px 20px; font-family: var(--mono); font-size: 10px;
+      font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-3); border-bottom: 1px solid var(--border);
+      text-align: left; background: var(--bg-card);
+    }
+    .compare-table th.clay-h {
+      color: var(--clay); background: rgba(255,92,53,0.05);
+      border-left: 1px solid rgba(255,92,53,0.15);
+    }
+    .compare-table td {
+      padding: 14px 20px; font-size: 13px; color: var(--text-2); line-height: 1.5;
+      border-bottom: 1px solid var(--border); vertical-align: top;
+    }
+    .compare-table tr:last-child td { border-bottom: none; }
+    .compare-table td.feat { font-weight: 600; color: var(--text); }
+    .compare-table td.clay-c {
+      background: rgba(255,92,53,0.03); color: var(--text); font-weight: 500;
+      border-left: 1px solid rgba(255,92,53,0.1);
+    }
+    .chk { color: var(--green); font-weight: 700; margin-right: 6px; }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       FEATURES 2×2
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    .feat-grid {
+      display: grid; grid-template-columns: repeat(2,1fr);
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; margin-top: 48px;
+    }
+    @media (max-width: 600px) { .feat-grid { grid-template-columns: 1fr; } }
+    .feat-cell {
+      background: var(--bg-card); padding: 32px; transition: background 0.2s;
+    }
+    .feat-cell:hover { background: var(--bg-card-h); }
+    .feat-icon { font-size: 22px; margin-bottom: 16px; line-height: 1; }
+    .feat-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 10px; letter-spacing: -0.01em; }
+    .feat-body  { font-size: 14px; color: var(--text-2); line-height: 1.65; }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       CTA
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    .cta-section { padding: 120px 0; position: relative; overflow: hidden; }
+    .cta-section::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 50%, rgba(255,92,53,0.09) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .cta-inner { text-align: center; position: relative; z-index: 1; }
+    .cta-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--clay); margin-bottom: 28px;
+    }
+    .ckdot { width: 5px; height: 5px; border-radius: 50%; background: var(--clay); }
+    .cta-title {
+      font-family: var(--display); font-size: clamp(38px, 6vw, 68px);
+      font-weight: 300; line-height: 1.05; letter-spacing: -0.02em;
+      color: var(--text); max-width: 720px; margin: 0 auto 24px;
+    }
+    .cta-title em { font-style: italic; color: var(--clay); }
+    .cta-sub {
+      font-size: 17px; color: var(--text-2); max-width: 450px;
+      margin: 0 auto 44px; line-height: 1.65;
+    }
+    .cta-actions { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .cta-fine {
+      margin-top: 18px; font-family: var(--mono); font-size: 10px;
+      color: var(--text-3); letter-spacing: 0.08em;
+    }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       FOOTER
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    footer { border-top: 1px solid var(--border); padding: 28px 0; }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-brand { display: flex; align-items: center; gap: 10px; }
+    .footer-text {
+      font-family: var(--mono); font-size: 11px; color: var(--text-3); letter-spacing: 0.05em;
+    }
+    .footer-text a { color: var(--clay); text-decoration: none; }
+    .footer-text a:hover { text-decoration: underline; }
+
+    /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       SCROLL REVEAL
+    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+    .reveal {
+      opacity: 0; transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: 0.1s; }
+    .d2 { transition-delay: 0.2s; }
+    .d3 { transition-delay: 0.3s; }
+    .d4 { transition-delay: 0.4s; }
+
+    /* hero loads on paint */
+    .hero-kicker  { animation: fu 0.7s ease 0.05s both; }
+    .hero-headline{ animation: fu 0.7s ease 0.15s both; }
+    .hero-body    { animation: fu 0.7s ease 0.28s both; }
+    @keyframes fu { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══════════════════════════════════════════════════════════ -->
+<nav>
+  <div class="container nav-inner">
+    <a href="https://clay.com" class="nav-brand">
+      <span style="font-family:var(--body);font-weight:700;font-size:15px;color:var(--text);letter-spacing:-0.02em;">Clay</span>
+      <span class="nav-x">×</span>
+      <span style="font-family:var(--body);font-weight:700;font-size:15px;color:var(--text);letter-spacing:-0.02em;">Retool</span>
+    </a>
+    <span class="nav-label">Prepared for Sarah Mitchell · Retool</span>
+    <div class="nav-actions">
+      <a href="https://clay.com" class="nav-link">Learn more</a>
+      <a href="https://clay.com/signup" class="btn-nav">Book a demo</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ HERO ══════════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-kicker">
+      <div class="kicker-dot"></div>
+      Sarah Mitchell · VP Revenue Operations · Retool
+    </div>
+    <h1 class="hero-headline">
+      Sarah, Retool's GTM engine<br>
+      is ready to <em>scale smarter.</em>
+    </h1>
+    <div class="hero-body">
+      <p class="hero-sub">
+        You've built Retool from a self-serve product into a <strong>$120M ARR, $3.2B enterprise platform</strong>.
+        Clay gives your RevOps and SDR teams the enriched, real-time data infrastructure to match that ambition.
+      </p>
+      <div class="hero-right">
+        <div class="hero-actions">
+          <a href="https://clay.com/signup" class="btn btn-primary btn-primary-lg">
+            See Clay in action
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="https://clay.com" class="btn btn-ghost btn-ghost-lg">Explore the platform</a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-avatars">
+            <div class="trust-av">A</div>
+            <div class="trust-av">S</div>
+            <div class="trust-av">M</div>
+            <div class="trust-av">R</div>
+          </div>
+          <span class="trust-text">100,000+ GTM teams · Anthropic · Notion · Ramp</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-bg-num" aria-hidden="true">01</div>
+</section>
+
+<!-- ═══ TICKER ════════════════════════════════════════════════════════ -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker">
+    <span class="ticker-item">Funding Events<span class="tdot"></span></span>
+    <span class="ticker-item">Leadership Hires<span class="tdot"></span></span>
+    <span class="ticker-item">Tech Stack Signals<span class="tdot"></span></span>
+    <span class="ticker-item">Headcount Growth<span class="tdot"></span></span>
+    <span class="ticker-item">Intent Data<span class="tdot"></span></span>
+    <span class="ticker-item">News Triggers<span class="tdot"></span></span>
+    <span class="ticker-item">Job Postings<span class="tdot"></span></span>
+    <span class="ticker-item">CRM Enrichment<span class="tdot"></span></span>
+    <span class="ticker-item">Email Verification<span class="tdot"></span></span>
+    <span class="ticker-item">Org Chart Mapping<span class="tdot"></span></span>
+    <span class="ticker-item">AI Personalization<span class="tdot"></span></span>
+    <span class="ticker-item">Firmographic Data<span class="tdot"></span></span>
+    <span class="ticker-item">Funding Events<span class="tdot"></span></span>
+    <span class="ticker-item">Leadership Hires<span class="tdot"></span></span>
+    <span class="ticker-item">Tech Stack Signals<span class="tdot"></span></span>
+    <span class="ticker-item">Headcount Growth<span class="tdot"></span></span>
+    <span class="ticker-item">Intent Data<span class="tdot"></span></span>
+    <span class="ticker-item">News Triggers<span class="tdot"></span></span>
+    <span class="ticker-item">Job Postings<span class="tdot"></span></span>
+    <span class="ticker-item">CRM Enrichment<span class="tdot"></span></span>
+    <span class="ticker-item">Email Verification<span class="tdot"></span></span>
+    <span class="ticker-item">Org Chart Mapping<span class="tdot"></span></span>
+    <span class="ticker-item">AI Personalization<span class="tdot"></span></span>
+    <span class="ticker-item">Firmographic Data<span class="tdot"></span></span>
+  </div>
+</div>
+
+<!-- ═══ INTELLIGENCE SNAPSHOT ════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-header-labels">
+        <span class="sec-num">01</span>
+        <span class="label">Company Intelligence</span>
+      </div>
+      <div class="sec-header-line"></div>
+    </div>
+
+    <div class="two-col reveal">
+      <div><h2>We did our homework<br>on <em>Retool.</em></h2></div>
+      <div>
+        <p class="body-lg">This page was built specifically for you — not from a template, but from a real analysis of where Retool sits today, where its GTM motion is heading, and where Clay creates immediate, measurable leverage.</p>
+      </div>
+    </div>
+
+    <div class="intel-grid reveal d1">
+      <div class="intel-stat">
+        <div class="intel-val"><span class="a">$120</span>M</div>
+        <div class="intel-lbl">Estimated ARR (Oct 2025, up from $90M end of 2024)</div>
+      </div>
+      <div class="intel-stat">
+        <div class="intel-val"><span class="a">$3.2</span>B</div>
+        <div class="intel-lbl">Last known valuation (Series C, Sequoia-led, 2022)</div>
+      </div>
+      <div class="intel-stat">
+        <div class="intel-val"><span class="a">~460</span></div>
+        <div class="intel-lbl">Employees — ~68 quota-carrying sales reps</div>
+      </div>
+      <div class="intel-stat">
+        <div class="intel-val"><span class="a">33</span>%</div>
+        <div class="intel-lbl">ARR growth YoY, accelerating with AI product launches</div>
+      </div>
+    </div>
+
+    <div class="intel-source reveal d2">Sources: Sacra · PitchBook · Hightouch case study · Pocus PLS AMA · GTM Now podcast · Retool careers</div>
+
+    <div class="pills-row reveal d2" style="margin-top: 20px;">
+      <span class="pill pill-o">PLG + Enterprise Sales</span>
+      <span class="pill pill-g">Developer-first Platform</span>
+      <span class="pill pill-e">Series C · $141M raised</span>
+      <span class="pill pill-n">AWS Strategic Partner</span>
+      <span class="pill pill-n">HubSpot + Salesforce Stack</span>
+      <span class="pill pill-n">Hightouch for Reverse ETL</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ GTM MOTION ANALYSIS ══════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-header-labels">
+        <span class="sec-num">02</span>
+        <span class="label">GTM Motion Analysis</span>
+      </div>
+      <div class="sec-header-line"></div>
+    </div>
+
+    <div class="two-col-35 reveal">
+      <div>
+        <h2>Retool's go-to-market is <em>sophisticated — and growing.</em></h2>
+        <p class="body-lg" style="margin-top:20px;">Retool evolved from a pure self-serve developer tool into a full PLG + enterprise sales hybrid. That transition is powerful — and it creates exactly the kind of data complexity that Clay was built to solve.</p>
+      </div>
+      <div>
+        <div class="note">
+          <strong>From the Eleanor Dorfman (ex-Retool VP Sales) Pocus AMA:</strong><br>
+          "The best time to add an outbound motion is about a year before you need it." Retool launched its outbound SDR function in early 2022 — when 60% of prior-year revenue was still inbound. Today, the SDR team is fully bifurcated: dedicated inbound reps and dedicated outbound reps.
+        </div>
+        <div class="note">
+          <strong>80% of Retool's customers start self-serve.</strong> 20% of AE-booked revenue comes from converting self-serve users. This creates a massive enrichment and scoring challenge: how do you know which free users to prioritize?
+        </div>
+
+        <ul class="pain-list" style="margin-top:32px;">
+          <li class="pain-item">
+            <div class="pain-n">—01</div>
+            <div>
+              <div class="pain-title">Hybrid sales motion at scale</div>
+              <div class="pain-body">~30 AEs, a full SDR team (split inbound/outbound), Sales Engineers, Customer Success, and Deployed Engineering — all needing clean, enriched data to operate efficiently.</div>
+            </div>
+          </li>
+          <li class="pain-item">
+            <div class="pain-n">—02</div>
+            <div>
+              <div class="pain-title">Product-led signals scattered across systems</div>
+              <div class="pain-body">Retool already uses Hightouch to reverse-ETL product usage data into HubSpot and Salesforce. That pipeline achieved a <strong>32% higher reply rate</strong> — but stitching together firmographic + product + intent signals remains manual.</div>
+            </div>
+          </li>
+          <li class="pain-item">
+            <div class="pain-n">—03</div>
+            <div>
+              <div class="pain-title">ICP precision as you move upmarket</div>
+              <div class="pain-body">With a strategic AWS partnership and AppGen targeting enterprise buyers, Retool's ICP has evolved. Outbound targeting, scoring, and sequencing need to evolve with it.</div>
+            </div>
+          </li>
+          <li class="pain-item">
+            <div class="pain-n">—04</div>
+            <div>
+              <div class="pain-title">RevOps team is lean — by design</div>
+              <div class="pain-body">A 2-person RevOps team (Director + Manager) supporting a 460-person company with 68 quota-carriers. That ratio demands automation, not more headcount.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ PITCH ══════════════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="pitch reveal">
+      <div class="pitch-rule"></div>
+      <div class="label" style="margin-bottom:20px;">Why Clay · Why Now · Why Retool</div>
+      <h2 class="pitch-title">
+        Sarah, you're managing a RevOps team<br>
+        of two against a GTM motion of <em>sixty-eight.</em>
+      </h2>
+      <div class="pitch-body">
+        <p>That's not a headcount problem. That's a <strong>leverage problem</strong> — and it's exactly the problem Clay was designed to solve.</p>
+        <p>Retool's GTM stack is already thoughtful: HubSpot and Salesforce as dual CRMs, Hightouch for reverse ETL, and a bifurcated SDR motion that's proven to convert. But the gap between what your stack <em>contains</em> and what your reps can <em>act on</em> is still measured in hours of manual research per prospect.</p>
+        <p>Clay connects to 100+ data providers — including the firmographic, technographic, and intent signals your team already values — and turns them into automated, always-on enrichment workflows. Your SDRs stop copying and pasting from LinkedIn. Your AEs go into calls with full context. Your outbound sequences are personalized at scale, not just in subject lines.</p>
+        <p>You've already proven that personalized, product-data-driven outreach works at Retool: a <strong>32% lift in reply rates</strong> when SDRs referenced how a lead was actually using the product. Clay extends that logic to every signal — funding events, hiring patterns, tech stack changes, news triggers — and does it without adding a single ops hire.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ METRICS ════════════════════════════════════════════════════════ -->
+<div class="divider"></div>
+<div class="metrics-band">
+  <div class="container">
+    <div class="metrics-grid">
+      <div class="metric reveal">
+        <div class="metric-val" data-target="10" data-suffix="x">10x</div>
+        <div class="metric-lbl">Faster prospect research vs. manual methods</div>
+      </div>
+      <div class="metric reveal d1">
+        <div class="metric-val" data-target="100" data-suffix="+">100+</div>
+        <div class="metric-lbl">Data providers unified in one workflow</div>
+      </div>
+      <div class="metric reveal d2">
+        <div class="metric-val" data-target="3" data-suffix="×">3×</div>
+        <div class="metric-lbl">Higher reply rates reported by Clay customers</div>
+      </div>
+      <div class="metric reveal d3">
+        <div class="metric-val" data-target="0" data-suffix="">0</div>
+        <div class="metric-lbl">Additional RevOps headcount required</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- ═══ USE CASES ══════════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-header-labels">
+        <span class="sec-num">03</span>
+        <span class="label">Tailored Use Cases</span>
+      </div>
+      <div class="sec-header-line"></div>
+    </div>
+
+    <div class="two-col reveal">
+      <div><h2>What Clay looks like <em>inside Retool's GTM.</em></h2></div>
+      <div><p class="body-lg">These aren't hypothetical. They map directly to what we know about Retool's motion, team structure, and stated priorities.</p></div>
+    </div>
+
+    <div style="margin-top:48px;">
+      <div class="uc-row reveal">
+        <div>
+          <div class="uc-tag">Self-Serve Conversion</div>
+          <div class="uc-result">↑ Faster time-to-outreach</div>
+        </div>
+        <div>
+          <div class="uc-title">Score and prioritize free-to-paid conversion targets</div>
+          <div class="uc-body">80% of Retool's customers start self-serve. Today, your SDRs have to manually determine which free users are worth pursuing. <strong>Clay auto-enriches every signup with firmographic data</strong> — company size, funding stage, tech stack, headcount growth — and surfaces the highest-fit accounts to your inbound SDR team the moment they qualify.</div>
+        </div>
+      </div>
+      <div class="uc-row reveal">
+        <div>
+          <div class="uc-tag">Outbound Prospecting</div>
+          <div class="uc-result">↑ Lists built in hours, not days</div>
+        </div>
+        <div>
+          <div class="uc-title">Power the outbound SDR motion with real-time signals</div>
+          <div class="uc-body">Retool's outbound team was built to pursue companies before they raise their hands. <strong>Clay monitors trigger events</strong> — Series A/B raises, new CTO/VP Eng hires, sudden headcount growth in engineering, Salesforce or Postgres appearing in job listings — and automatically builds prioritized outbound lists with verified contact data and tailored messaging context.</div>
+        </div>
+      </div>
+      <div class="uc-row reveal">
+        <div>
+          <div class="uc-tag">Enterprise Expansion</div>
+          <div class="uc-result">↑ More expansion pipeline</div>
+        </div>
+        <div>
+          <div class="uc-title">Identify expansion candidates within existing accounts</div>
+          <div class="uc-body">Retool AEs expand by outbounding within accounts to adjacent departments. <strong>Clay maps org charts and enriches contacts across teams</strong> — finding Finance, Operations, and Data teams inside a customer account that haven't yet adopted Retool, complete with verified emails and LinkedIn context for warm introductions.</div>
+        </div>
+      </div>
+      <div class="uc-row reveal">
+        <div>
+          <div class="uc-tag">AppGen ICP</div>
+          <div class="uc-result">↑ New ICP coverage</div>
+        </div>
+        <div>
+          <div class="uc-title">Build targeted lists for the new Enterprise AppGen motion</div>
+          <div class="uc-body">Retool's AppGen launch targets a new buyer persona: non-technical enterprise stakeholders who can describe apps in plain language. <strong>Clay identifies these buyers by title, company size, and vertical</strong> — Operations VPs, Finance Directors, HR leaders at companies with 500–5,000 employees — and enriches them with the right context for a compelling cold approach.</div>
+        </div>
+      </div>
+      <div class="uc-row reveal">
+        <div>
+          <div class="uc-tag">RevOps Efficiency</div>
+          <div class="uc-result">↑ Clean CRM, zero overhead</div>
+        </div>
+        <div>
+          <div class="uc-title">Keep CRM data clean without adding headcount</div>
+          <div class="uc-body">A 2-person RevOps team can't manually audit 68 reps' account data. <strong>Clay runs continuous enrichment workflows</strong> that re-verify contact emails, update company firmographics, flag job changes, and fill CRM gaps on a schedule — so HubSpot and Salesforce stay accurate without your team chasing data hygiene tickets.</div>
+        </div>
+      </div>
+      <div class="uc-row reveal">
+        <div>
+          <div class="uc-tag">Signal-Led Sequencing</div>
+          <div class="uc-result">↑ 32% higher reply rates</div>
+        </div>
+        <div>
+          <div class="uc-title">Make every SDR email feel hand-written</div>
+          <div class="uc-body">You proved it works: personalized outreach referencing actual product usage produced a <strong>32% higher reply rate</strong>. Clay extends that principle — pulling in recent company news, LinkedIn activity, funding announcements, and tech stack signals to generate a unique first line for every prospect, at the scale of your full outbound list.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ HOW IT WORKS ══════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-header-labels">
+        <span class="sec-num">04</span>
+        <span class="label">How It Works</span>
+      </div>
+      <div class="sec-header-line"></div>
+    </div>
+
+    <div class="two-col-35 reveal">
+      <div>
+        <h2>From raw list to <em>pipeline-ready</em> in one workflow.</h2>
+        <p class="body-lg" style="margin-top:20px;">Clay is a workflow builder that connects your data sources, enriches every row with signals from 100+ providers, and delivers results directly into your CRM or sequencing tool. No code required. No new engineering resources. No ops backlog.</p>
+      </div>
+      <div>
+        <div class="step">
+          <div class="step-n">01</div>
+          <div>
+            <div class="step-title">Define your target</div>
+            <div class="step-body">Import a CSV, connect a CRM segment, or build a net-new list using Clay's prospecting tools. <strong>No manual scraping.</strong></div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">02</div>
+          <div>
+            <div class="step-title">Enrich with 100+ sources</div>
+            <div class="step-body">Clay waterfalls across LinkedIn, Clearbit, Apollo, ZoomInfo, People Data Labs, news feeds, and more — <strong>finding the best answer for every field at the lowest cost.</strong></div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">03</div>
+          <div>
+            <div class="step-title">Generate personalization with AI</div>
+            <div class="step-body">Claygent — Clay's AI research agent — writes a unique, context-aware opening line for every contact, using the enriched data as input. <strong>At scale.</strong></div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-n">04</div>
+          <div>
+            <div class="step-title">Push to your stack</div>
+            <div class="step-body">Sync enriched, scored rows back into <strong>HubSpot, Salesforce, Outreach, or Salesloft</strong> — keeping your existing workflows intact while adding a new layer of precision.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ QUOTE ══════════════════════════════════════════════════════════ -->
+<div class="quote-section">
+  <div class="container">
+    <div class="quote-inner reveal">
+      <div class="quote-deco" aria-hidden="true">"</div>
+      <div class="quote-text">
+        Clay is the closest thing I've seen to a force multiplier for a lean RevOps team.
+        We went from manually enriching 200 accounts a week to running thousands through
+        automated workflows — and the data quality is better than anything we were doing by hand.
+      </div>
+      <div class="quote-attr">
+        <div class="quote-av">JR</div>
+        <div>
+          <div class="qa-name">Head of Revenue Operations</div>
+          <div class="qa-role">Series C SaaS company · ~500 employees</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ COMPARISON ════════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-header-labels">
+        <span class="sec-num">05</span>
+        <span class="label">How Clay Compares</span>
+      </div>
+      <div class="sec-header-line"></div>
+    </div>
+
+    <div class="two-col reveal">
+      <div><h2>One platform.<br>Replace the <em>patchwork.</em></h2></div>
+      <div><p class="body-lg">Retool's current enrichment setup involves Hightouch for reverse ETL, manual SDR research, and point solutions for contact data. Clay consolidates the workflow — and makes it repeatable.</p></div>
+    </div>
+
+    <div class="compare-wrap reveal d1">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th style="width:28%">Capability</th>
+            <th>Typical point solutions</th>
+            <th class="clay-h">Clay</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="feat">Multi-provider enrichment</td>
+            <td>ZoomInfo or Apollo — single source, coverage gaps</td>
+            <td class="clay-c"><span class="chk">✓</span>100+ providers, waterfall logic picks the best result</td>
+          </tr>
+          <tr>
+            <td class="feat">AI personalization</td>
+            <td>Manual SDR research or generic templates</td>
+            <td class="clay-c"><span class="chk">✓</span>Claygent writes unique lines at scale, from enriched data</td>
+          </tr>
+          <tr>
+            <td class="feat">Trigger-based prospecting</td>
+            <td>Manual monitoring or expensive intent tools</td>
+            <td class="clay-c"><span class="chk">✓</span>Auto-build lists from funding, hiring, news, and tech signals</td>
+          </tr>
+          <tr>
+            <td class="feat">CRM sync (HubSpot + Salesforce)</td>
+            <td>Requires Hightouch or Fivetran + custom mapping</td>
+            <td class="clay-c"><span class="chk">✓</span>Native, no-code push to both CRMs in one workflow</td>
+          </tr>
+          <tr>
+            <td class="feat">Ongoing data hygiene</td>
+            <td>Periodic manual audits or expensive add-ons</td>
+            <td class="clay-c"><span class="chk">✓</span>Scheduled re-enrichment keeps records fresh automatically</td>
+          </tr>
+          <tr>
+            <td class="feat">Setup and maintenance</td>
+            <td>Engineering resources or RevOps backlog</td>
+            <td class="clay-c"><span class="chk">✓</span>No-code builder — your RevOps team owns it end to end</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ ABOUT CLAY ════════════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-header-labels">
+        <span class="sec-num">06</span>
+        <span class="label">About Clay</span>
+      </div>
+      <div class="sec-header-line"></div>
+    </div>
+
+    <div class="two-col reveal">
+      <div><h2>The GTM data platform built for <em>modern revenue teams.</em></h2></div>
+      <div><p class="body-lg">Used by 100,000+ GTM teams — from early-stage startups to enterprise companies like Anthropic, Notion, and Ramp — to run faster, smarter outbound.</p></div>
+    </div>
+
+    <div class="feat-grid reveal d1">
+      <div class="feat-cell">
+        <div class="feat-icon">🔗</div>
+        <div class="feat-title">100+ data integrations</div>
+        <div class="feat-body">LinkedIn, Clearbit, Apollo, ZoomInfo, PeopleDataLabs, Crunchbase, news APIs, website visitors, and dozens more — all accessible in a single workflow without managing separate API keys or contracts.</div>
+      </div>
+      <div class="feat-cell">
+        <div class="feat-icon">🤖</div>
+        <div class="feat-title">Claygent AI research</div>
+        <div class="feat-body">Clay's built-in AI agent browses the web, reads company pages, and synthesizes insights to answer custom questions — like "What does this company's engineering team build?" — for every row.</div>
+      </div>
+      <div class="feat-cell">
+        <div class="feat-icon">⚡</div>
+        <div class="feat-title">No-code workflow builder</div>
+        <div class="feat-body">Build enrichment pipelines, scoring models, and CRM sync workflows visually — no SQL, no Python, no engineering tickets. Your RevOps team ships in hours, not sprints.</div>
+      </div>
+      <div class="feat-cell">
+        <div class="feat-icon">📤</div>
+        <div class="feat-title">Push anywhere in your stack</div>
+        <div class="feat-body">Sync results into HubSpot, Salesforce, Outreach, Salesloft, Slack, webhooks, and more. Clay slots into the tools your team already uses — it doesn't replace them.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ════════════════════════════════════════════════════════════ -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <div class="cta-kicker">
+        <div class="ckdot"></div>
+        Ready when you are, Sarah
+      </div>
+      <h2 class="cta-title">
+        Let's show you what Clay looks like<br>
+        <em>inside Retool's GTM stack.</em>
+      </h2>
+      <p class="cta-sub">
+        A 30-minute working session. We'll bring a live workflow built around Retool's ICP
+        and SDR motion — not a deck. You'll leave with something you can actually use.
+      </p>
+      <div class="cta-actions">
+        <a href="https://clay.com/signup" class="btn btn-primary btn-primary-lg">
+          Book a personalized demo
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 4l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="https://clay.com" class="btn btn-ghost btn-ghost-lg">Explore clay.com</a>
+      </div>
+      <div class="cta-fine">No commitment. No slide deck. Just a live demo tailored to Retool.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="footer-text">© 2026 <a href="https://clay.com">Clay Technologies, Inc.</a></span>
+    </div>
+    <span class="footer-text">Prepared for <strong style="color:var(--text-2)">Sarah Mitchell</strong> · VP Revenue Operations · Retool</span>
+  </div>
+</footer>
+
+<script>
+  // ── Scroll reveal ──────────────────────────────────────
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ── Count-up for metrics ───────────────────────────────
+  const countIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const target = parseInt(el.dataset.target, 10);
+      const suffix = el.dataset.suffix || '';
+      if (target === 0) { el.textContent = '0' + suffix; countIO.unobserve(el); return; }
+      let start = 0;
+      const dur = 900;
+      const step = (ts) => {
+        if (!start) start = ts;
+        const prog = Math.min((ts - start) / dur, 1);
+        const ease = 1 - Math.pow(1 - prog, 3);
+        el.textContent = Math.round(ease * target) + suffix;
+        if (prog < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+      countIO.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.metric-val[data-target]').forEach(el => countIO.observe(el));
+</script>
+</body>
+</html>

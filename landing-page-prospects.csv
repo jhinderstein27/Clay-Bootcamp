@@ -1,0 +1,11 @@
+first_name,last_name,email,title,company,company_website,linkedin_url,personalized_url
+Sarah,Mitchell,sarah.mitchell@retool.com,VP of Revenue Operations,Retool,https://retool.com,https://linkedin.com/in/sarahmitchell,https://clay-retool-sarah-mitchell.vercel.app
+Marcus,Chen,marcus.chen@linear.app,Head of Growth,Linear,https://linear.app,https://linkedin.com/in/marcuschen,
+Emily,Rodriguez,emily.rodriguez@loom.com,Director of Sales Development,Loom,https://www.loom.com,https://linkedin.com/in/emilyrodriguez,
+James,Okonkwo,james.okonkwo@webflow.com,GTM Engineer,Webflow,https://webflow.com,https://linkedin.com/in/jamesokonkwo,
+Rachel,Goldstein,rachel.goldstein@airtable.com,VP of Sales,Airtable,https://www.airtable.com,https://linkedin.com/in/rachelgoldstein,
+David,Park,david.park@monday.com,Head of Revenue Operations,monday.com,https://monday.com,https://linkedin.com/in/davidpark,
+Amanda,Sullivan,amanda.sullivan@asana.com,Director of Growth Marketing,Asana,https://asana.com,https://linkedin.com/in/amandasullivan,
+Kevin,Nakamura,kevin.nakamura@mixpanel.com,VP of Marketing,Mixpanel,https://mixpanel.com,https://linkedin.com/in/kevinnakamura,
+Jessica,Thompson,jessica.thompson@amplitude.com,Head of Demand Generation,Amplitude,https://amplitude.com,https://linkedin.com/in/jessicathompson,
+Michael,Santos,michael.santos@calendly.com,Director of RevOps,Calendly,https://calendly.com,https://linkedin.com/in/michaelsantos,
